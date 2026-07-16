@@ -18,7 +18,9 @@ document
   .getElementById("load-date-btn")
   .addEventListener("click", getAPODByDate);
 
-  document.getElementById("view-full-btn").addEventListener("click", viewFullResolution);
+document
+  .getElementById("view-full-btn")
+  .addEventListener("click", viewFullResolution);
 
 async function getTodaysAPOD() {
   let response = await fetch(
@@ -41,7 +43,7 @@ function displayAPOD(data) {
     apodImg.style.display = "none";
     apodVideo.style.display = "block";
     apodVideo.setAttribute("src", data.url);
-  } else{
+  } else {
     apodImg.style.display = "block";
     apodImg.setAttribute("src", data.url);
     apodVideo.style.display = "none";
@@ -58,8 +60,16 @@ async function getAPODByDate() {
   console.log(data);
 }
 
-function viewFullResolution() {
+document.getElementById("today-in-space-link").addEventListener("click", getTodaysAPOD);
+document.getElementById("launches-link").addEventListener("click", getLaunches);
+// document.getElementById("planets-link").addEventListener("click", getPlanets);
 
+async function getLaunches(){
+  let response = await fetch("https://lldev.thespacedevs.com/2.3.0/launches/upcoming/?limit=10");
+  let data = await response.json();
+  console.log(data);
 }
+
+function viewFullResolution() {}
 
 getTodaysAPOD();
