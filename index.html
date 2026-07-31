@@ -255,7 +255,7 @@
       <section
         id="launches"
         data-section="launches"
-        class="app-section hidden py-4 lg:py-8 px-4 lg:px-6 bg-slate-900/50">
+        class="app-section py-4 lg:py-8 px-4 lg:px-6 bg-slate-900/50">
         <div class="max-w-7xl mx-auto">
           <div class="mb-6 md:mb-8">
             <h2 class="text-2xl md:text-3xl font-space font-bold mb-2">
@@ -281,29 +281,31 @@
                         Featured Launch
                       </span>
                       <span
+                      id="launch-status"
                         class="px-4 py-1.5 bg-green-500/20 text-green-400 rounded-full text-sm font-semibold">
-                        Go
                       </span>
                     </div>
-                    <h3 class="text-3xl font-bold mb-3 leading-tight">
-                      Starship Flight 3
+                    <h3 id="launch-name"
+                      class="text-3xl font-bold mb-3 leading-tight">
                     </h3>
                     <div
                       class="flex flex-col xl:flex-row xl:items-center gap-4 mb-6 text-slate-400">
                       <div class="flex items-center gap-2">
                         <i class="fas fa-building"></i>
-                        <span>SpaceX</span>
+                        <span id="launch-credit"></span>
                       </div>
                       <div class="flex items-center gap-2">
                         <i class="fas fa-rocket"></i>
-                        <span>Starship</span>
+                        <span id="launch-vehicle"></span>
                       </div>
                     </div>
                     <div
+                      id="launch-countdown"
                       class="inline-flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-500/20 to-purple-500/20 rounded-xl mb-6">
                       <i class="fas fa-clock text-2xl text-blue-400"></i>
                       <div>
-                        <p class="text-2xl font-bold text-blue-400">2</p>
+                        <p id="days-remaining"
+                          class="text-2xl font-bold text-blue-400"></p>
                         <p class="text-xs text-slate-400">Days Until Launch</p>
                       </div>
                     </div>
@@ -314,7 +316,7 @@
                           <i class="fas fa-calendar"></i>
                           Launch Date
                         </p>
-                        <p class="font-semibold">March 14, 2024</p>
+                        <p id="launch-date" class="font-semibold"></p>
                       </div>
                       <div class="bg-slate-900/50 rounded-xl p-4">
                         <p
@@ -322,7 +324,7 @@
                           <i class="fas fa-clock"></i>
                           Launch Time
                         </p>
-                        <p class="font-semibold">12:00 PM UTC</p>
+                        <p id="launch-time" class="font-semibold"></p>
                       </div>
                       <div class="bg-slate-900/50 rounded-xl p-4">
                         <p
@@ -330,7 +332,8 @@
                           <i class="fas fa-map-marker-alt"></i>
                           Location
                         </p>
-                        <p class="font-semibold text-sm">Starbase, Texas</p>
+                        <p id="launch-location"
+                          class="font-semibold text-sm"></p>
                       </div>
                       <div class="bg-slate-900/50 rounded-xl p-4">
                         <p
@@ -338,13 +341,11 @@
                           <i class="fas fa-globe"></i>
                           Country
                         </p>
-                        <p class="font-semibold">USA</p>
+                        <p id="launch-country" class="font-semibold"></p>
                       </div>
                     </div>
-                    <p class="text-slate-300 leading-relaxed mb-6">
-                      The third integrated flight test of Starship. The
-                      prototype for the heavy-lift launch vehicle is currently
-                      being built by SpaceX.
+                    <p id="launch-description"
+                      class="text-slate-300 leading-relaxed mb-6">
                     </p>
                   </div>
                   <div class="flex flex-col md:flex-row gap-3">
@@ -368,13 +369,17 @@
                 <div class="relative">
                   <div
                     class="relative h-full min-h-[400px] rounded-2xl overflow-hidden bg-slate-900/50">
-                    <!-- Placeholder image/icon since we can't load external images reliably without correct URLs -->
-                    <div
+                    <img
+                      id="launch-image"
+                      class="w-full h-full object-cover"
+                      src
+                      alt="Featured Launch" />
+                    <!-- <div
                       class="flex items-center justify-center h-full min-h-[400px] bg-slate-800">
                       <i class="fas fa-rocket text-9xl text-slate-700/50"></i>
-                    </div>
-                    <div
-                      class="absolute inset-0 bg-linear-to-t from-slate-900 via-transparent to-transparent"></div>
+                    </div> -->
+                    <!-- <div
+                      class="absolute inset-0 bg-linear-to-t from-slate-900 via-transparent to-transparent"></div> -->
                   </div>
                 </div>
               </div>
@@ -386,63 +391,9 @@
           <div
             id="launches-grid"
             class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- STATIC LAUNCH CARD 1 -->
-            <div
-              class="bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group cursor-pointer">
-              <div
-                class="relative h-48 bg-slate-900/50 flex items-center justify-center">
-                <i class="fas fa-space-shuttle text-5xl text-slate-700"></i>
-                <div class="absolute top-3 right-3">
-                  <span
-                    class="px-3 py-1 bg-green-500/90 text-white backdrop-blur-sm rounded-full text-xs font-semibold">
-                    Go
-                  </span>
-                </div>
-              </div>
-              <div class="p-5">
-                <div class="mb-3">
-                  <h4
-                    class="font-bold text-lg mb-2 line-clamp-2 group-hover:text-blue-400 transition-colors">
-                    Falcon 9 Block 5 | Starlink Group 6-44
-                  </h4>
-                  <p class="text-sm text-slate-400 flex items-center gap-2">
-                    <i class="fas fa-building text-xs"></i>
-                    SpaceX
-                  </p>
-                </div>
-                <div class="space-y-2 mb-4">
-                  <div class="flex items-center gap-2 text-sm">
-                    <i class="fas fa-calendar text-slate-500 w-4"></i>
-                    <span class="text-slate-300">Mar 15, 2024</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-sm">
-                    <i class="fas fa-clock text-slate-500 w-4"></i>
-                    <span class="text-slate-300">23:00 UTC</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-sm">
-                    <i class="fas fa-rocket text-slate-500 w-4"></i>
-                    <span class="text-slate-300">Falcon 9</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-sm">
-                    <i class="fas fa-map-marker-alt text-slate-500 w-4"></i>
-                    <span class="text-slate-300 line-clamp-1">KSC, LC-39A</span>
-                  </div>
-                </div>
-                <div
-                  class="flex items-center gap-2 pt-4 border-t border-slate-700">
-                  <button
-                    class="flex-1 px-4 py-2 bg-slate-700 rounded-lg hover:bg-slate-600 transition-colors text-sm font-semibold">
-                    Details
-                  </button>
-                  <button
-                    class="px-3 py-2 bg-slate-700 rounded-lg hover:bg-slate-600 transition-colors">
-                    <i class="far fa-heart"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
+
             <!-- STATIC LAUNCH CARD 2 -->
-            <div
+            <!-- <div
               class="bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group cursor-pointer">
               <div
                 class="relative h-48 bg-slate-900/50 flex items-center justify-center">
@@ -496,9 +447,9 @@
                   </button>
                 </div>
               </div>
-            </div>
+            </div> -->
             <!-- STATIC LAUNCH CARD 3 -->
-            <div
+            <!-- <div
               class="bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all group cursor-pointer">
               <div
                 class="relative h-48 bg-slate-900/50 flex items-center justify-center">
@@ -552,7 +503,7 @@
                   </button>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
         </div>
       </section>
@@ -560,7 +511,7 @@
       <section
         id="planets"
         data-section="planets"
-        class="app-section hidden py-4 lg:py-8 px-4 lg:px-6 bg-slate-900/50">
+        class="app-section py-4 lg:py-8 px-4 lg:px-6 bg-slate-900/50">
         <div class="max-w-7xl mx-auto">
           <div class="mb-4 md:mb-6">
             <h2 class="text-xl md:text-2xl font-space font-bold mb-1">
@@ -985,307 +936,7 @@
                   <tbody
                     id="planet-comparison-tbody"
                     class="divide-y divide-slate-700">
-                    <!-- Mercury -->
-                    <tr class="hover:bg-slate-800/30 transition-colors">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #eab308"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Mercury</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        0.39
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        4,879
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        0.055
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        88 days
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        0
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-orange-500/50 text-orange-200">Terrestrial</span>
-                      </td>
-                    </tr>
-                    <!-- Venus -->
-                    <tr class="hover:bg-slate-800/30 transition-colors">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #f97316"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Venus</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        0.72
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        12,104
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        0.815
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        225 days
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        0
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-orange-500/50 text-orange-200">Terrestrial</span>
-                      </td>
-                    </tr>
-                    <!-- Earth -->
-                    <tr
-                      class="hover:bg-slate-800/30 transition-colors bg-blue-500/5">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #3b82f6"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Earth</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        1.00
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        12,742
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        1.000
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        365.2 days
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        1
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-blue-500/50 text-blue-200">Terrestrial</span>
-                      </td>
-                    </tr>
-                    <!-- Mars -->
-                    <tr class="hover:bg-slate-800/30 transition-colors">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #ef4444"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Mars</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        1.52
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        6,779
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        0.107
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        687 days
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        2
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-red-500/50 text-red-200">Terrestrial</span>
-                      </td>
-                    </tr>
-                    <!-- Jupiter -->
-                    <tr class="hover:bg-slate-800/30 transition-colors">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #fb923c"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Jupiter</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        5.20
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        139,820
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        317.8
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        11.9 years
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        79
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-purple-500/50 text-purple-200">Gas
-                          Giant</span>
-                      </td>
-                    </tr>
-                    <!-- Saturn -->
-                    <tr class="hover:bg-slate-800/30 transition-colors">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #facc15"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Saturn</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        9.58
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        116,460
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        95.2
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        29.5 years
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        82
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-yellow-500/50 text-yellow-200">Gas
-                          Giant</span>
-                      </td>
-                    </tr>
-                    <!-- Uranus -->
-                    <tr class="hover:bg-slate-800/30 transition-colors">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #06b6d4"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Uranus</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        19.22
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        50,724
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        14.5
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        84.0 years
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        27
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-cyan-500/50 text-cyan-200">Ice
-                          Giant</span>
-                      </td>
-                    </tr>
-                    <!-- Neptune -->
-                    <tr class="hover:bg-slate-800/30 transition-colors">
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 sticky left-0 bg-slate-800 z-10">
-                        <div class="flex items-center space-x-2 md:space-x-3">
-                          <div
-                            class="w-6 h-6 md:w-8 md:h-8 rounded-full flex-shrink-0"
-                            style="background-color: #2563eb"></div>
-                          <span
-                            class="font-semibold text-sm md:text-base whitespace-nowrap">Neptune</span>
-                        </div>
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        30.05
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        49,244
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        17.1
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        164.8 years
-                      </td>
-                      <td
-                        class="px-4 md:px-6 py-3 md:py-4 text-slate-300 text-sm md:text-base whitespace-nowrap">
-                        14
-                      </td>
-                      <td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap">
-                        <span
-                          class="px-2 py-1 rounded text-xs bg-blue-500/50 text-blue-200">Ice
-                          Giant</span>
-                      </td>
-                    </tr>
+                    
                   </tbody>
                 </table>
               </div>
